@@ -30,3 +30,10 @@ form, section { box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
 details { border-bottom: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 10px 0; }
 summary { cursor: pointer; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+.attach img, .attach video { max-width: 100%; max-height: 300px; border-radius: 10px; }
+.wa { color: var(--teal); font-weight: 600; }
+.shh { position: fixed; right: 16px; bottom: 16px; z-index: 5; text-align: right; }
+.chat { width: min(320px, calc(100vw - 32px)); background: var(--card); border: 2px solid var(--teal); border-radius: 14px; padding: 12px; margin-bottom: 8px; text-align: left; }
+.log { max-height: 260px; overflow-y: auto; }
+.log .me { text-align: right; font-weight: 600; }
+.chat form { display: flex; gap: 6px; padding: 0; margin: 0; box-shadow: none; }
