@@ -1,0 +1,5 @@
+{
+  "streetlight": {"en": "Broken streetlight", "ta": "தெருவிளக்கு பழுது", "keywords": ["light", "lamp", "dark", "விளக்கு"], "channel": "Sample: local body electrical section", "source": null, "checked": null},
+  "waste": {"en": "Uncollected waste", "ta": "குப்பை அகற்றப்படவில்லை", "keywords": ["garbage", "waste", "trash", "குப்பை"], "channel": "Sample: local body sanitation section", "source": null, "checked": null},
+  "road": {"en": "Road damage or pothole", "ta": "சாலை சேதம் / பள்ளம்", "keywords": ["pothole", "road", "சாலை", "பள்ளம்"], "channel": "Sample: road maintenance office", "source": null, "checked": null}
+}
