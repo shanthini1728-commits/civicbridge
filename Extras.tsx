@@ -2,7 +2,7 @@ type P = { lang: "en" | "ta" };
 type Pair = [string, string];
 
 export function Nav({ lang }: P) {
-  const links: [string, Pair][] = [["report", ["Report", "புகார்"]], ["emergency", ["Emergency", "அவசரம்"]], ["guide", ["Guide", "வழிகாட்டி"]], ["faq", ["Questions", "கேள்விகள்"]], ["about", ["About", "பற்றி"]]];
+  const links: [string, Pair][] = [["report", ["Report", "புகார்"]], ["emergency", ["Emergency", "அவசரம்"]], ["guide", ["Guide", "வழிகாட்டி"]], ["faq", ["Questions", "கேள்விகள்"]]];
   const i = lang === "en" ? 0 : 1;
   return <nav>{links.map(([id, l]) => <a key={id} href={`#${id}`}>{l[i]}</a>)}</nav>;
 }
@@ -46,11 +46,6 @@ export default function Extras({ lang }: P) {
       <h2>{t("Common questions", "பொதுவான கேள்விகள்")}</h2>
       {faq.map(([q, a]) => <details key={q[0]}><summary>{q[i]}</summary><p>{a[i]}</p></details>)}
     </section>
-    <section id="about">
-      <h2>{t("Why CivicBridge", "ஏன் CivicBridge")}</h2>
-      <p>{t("Many people see a public problem but do not know whom to tell or how to write it. CivicBridge guides them in English or Tamil: describe, get a draft, follow up.", "பலருக்கு பொதுப் பிரச்சனையை யாரிடம், எப்படிச் சொல்வது என்று தெரியாது. CivicBridge தமிழிலும் ஆங்கிலத்திலும் வழிகாட்டுகிறது.")}</p>
-      <p><b>{t("Next:", "அடுத்து:")}</b> {t("AI assistant, photo upload, community map and more issue types.", "AI உதவியாளர், புகைப்படப் பதிவேற்றம், சமூக வரைபடம், மேலும் பல பிரச்சனை வகைகள்.")}</p>
-      <p><small>{t("A student project, not an official government website.", "இது மாணவர் திட்டம்; அரசு அதிகாரப்பூர்வ தளம் அல்ல.")}</small></p>
-    </section>
+    <p><small>{t("A student project, not an official government website.", "இது மாணவர் திட்டம்; அரசு அதிகாரப்பூர்வ தளம் அல்ல.")}</small></p>
   </>;
 }
