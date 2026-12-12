@@ -16,3 +16,17 @@ button.plain { background: transparent; color: inherit; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .warn { border-left: 4px solid var(--sign); padding-left: 10px; }
 .task { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; background: #0b5d5e; }
+nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+nav a:hover { background: var(--sign); color: #10292b; }
+main { max-width: 760px; }
+form, section { box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.card { border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); border-top: 5px solid var(--sign); border-radius: 10px; padding: 14px; color: inherit; text-decoration: none; transition: transform .2s; }
+.card:hover { transform: translateY(-3px); }
+.call b { display: block; font-size: 2rem; color: var(--teal); }
+.icon { display: block; font-size: 2rem; }
+details { border-bottom: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 10px 0; }
+summary { cursor: pointer; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }

@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import Extras, { Nav } from "./Extras";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 type Lang = "en" | "ta";
@@ -50,11 +51,12 @@ export default function App() {
         <strong>CivicBridge</strong>
         <button className="plain" onClick={() => { setLang(lang === "en" ? "ta" : "en"); setResult(null); }}>{lang === "en" ? "தமிழ்" : "English"}</button>
       </header>
+      <Nav lang={lang} />
       <main>
         <h1>{t.head}</h1>
         <ol className="route">{t.steps.map((s, i) => <li key={s} aria-current={i === step ? "step" : undefined}>{s}</li>)}</ol>
 
-        <form onSubmit={submit}>
+        <form id="report" onSubmit={submit}>
           <label>{t.what}<textarea required minLength={10} maxLength={1000} rows={4} value={description} onChange={e => setDescription(e.target.value)} /></label>
           <label>{t.where}<input required minLength={3} maxLength={200} value={location} onChange={e => setLocation(e.target.value)} /></label>
           <button disabled={busy}>{busy ? t.busy : t.go}</button>
@@ -79,6 +81,7 @@ export default function App() {
             {!k.done && <button className="plain" onClick={() => update(tasks.map(x => x.id === k.id ? { ...x, done: true } : x))}>{t.done}</button>}
           </div>)}
         </section>
+        <Extras lang={lang} />
       </main>
     </div>
   );
