@@ -62,6 +62,7 @@ export default function App() {
           <label>{t.what}<textarea required minLength={10} maxLength={1000} rows={4} value={description} onChange={e => setDescription(e.target.value)} /></label>
           <label>{t.where}<input required minLength={3} maxLength={200} value={location} onChange={e => setLocation(e.target.value)} /></label>
           <LocationButton lang={lang} onFound={link => setLocation(v => `${v.replace(/ ?https:\/\/maps\S+/, "")} ${link}`.trim().slice(0, 200))} />
+          <Media lang={lang} text={result?.draft ?? `${description}\n${location}`} />
           <button disabled={busy}>{busy ? t.busy : t.go}</button>
           {error && <p role="alert">{error}</p>}
         </form>
@@ -73,7 +74,6 @@ export default function App() {
           <label>{t.draft}<textarea rows={11} value={result.draft} onChange={e => { setResult({ ...result, draft: e.target.value }); setCopied(false); }} /></label>
           <button onClick={() => navigator.clipboard.writeText(result.draft).then(() => setCopied(true))}>{copied ? t.copied : t.copy}</button>{" "}
           <button className="plain" onClick={save}>{t.save}</button>
-          <Media lang={lang} text={result.draft} />
           <p>{t.note}</p>
         </section>}
 
